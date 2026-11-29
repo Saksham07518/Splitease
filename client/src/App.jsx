@@ -24,7 +24,7 @@ function App() {
   const [settlements, setSettlements] = useState([])
   const [activeNav, setActiveNav] = useState('Overview')
   const [modal, setModal] = useState('')
-  const [authPage, setAuthPage] = useState('')
+  const [authPage, setAuthPage] = useState(() => localStorage.getItem('splitease_access') ? '' : 'register')
   const [toast, setToast] = useState('')
   const [month, setMonth] = useState(new Date(new Date().getFullYear(), new Date().getMonth(), 1))
   const [query, setQuery] = useState('')
@@ -33,8 +33,8 @@ function App() {
   const [currentUserId, setCurrentUserId] = useState(localStorage.getItem('splitease_user'))
   const [groupId, setGroupId] = useState(localStorage.getItem('splitease_group'))
   const [monthlySummary, setMonthlySummary] = useState(null)
-  const [dark, setDark] = useState(() => localStorage.getItem('splitease_theme') === 'dark')
-  useEffect(() => { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); localStorage.setItem('splitease_theme', dark ? 'dark' : 'light') }, [dark])
+  const [dark, setDark] = useState(() => localStorage.getItem('splitease_theme_v2') !== 'light')
+  useEffect(() => { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); localStorage.setItem('splitease_theme_v2', dark ? 'dark' : 'light') }, [dark])
   useEffect(() => {
     const openAuth = e => { setModal(''); setAuthPage(e.detail) }
     window.addEventListener('modal-auth', openAuth)
@@ -186,7 +186,7 @@ function AuthScreen({ type, dark, setDark, onSwitch, onBack, onAuthenticated }) 
       <a className="brand auth-brand" href="#home" onClick={event => { event.preventDefault(); onBack() }}><span className="brand-mark"><span /><span /><span /><span /></span><span>split<span className="brand-light">ease</span></span></a>
       <div className="auth-top-actions"><button className="auth-theme-toggle" onClick={() => setDark(!dark)} aria-label={`Switch to ${dark ? 'light' : 'dark'} mode`}>{dark ? <Sun size={16} /> : <Moon size={16} />}</button><button className="auth-back" onClick={onBack}><ArrowLeft size={15} /> Back to demo</button></div>
     </header>
-    <div className="auth-layout">
+    <div className={`auth-layout ${isRegister ? 'is-register' : ''}`}>
       <section className="auth-story">
         <div className="auth-story-copy"><span className="auth-overline"><span className="live-dot" /> SHARED LIVING, MADE LIGHTER</span><h1>Good house vibes.<br /><em>Clear balances.</em></h1><p>Keep the little things between roommates simple. Add a bill, split it fairly, and know where everyone stands.</p>
           <div className="auth-benefits"><div><CheckCircle2 size={17} /><span>Every shared expense, in one place</span></div><div><CheckCircle2 size={17} /><span>Fair splits and clear balances</span></div><div><CheckCircle2 size={17} /><span>Settle up without the awkwardness</span></div></div>
