@@ -91,7 +91,7 @@ Edit `server/.env`:
 | Variable | Description |
 | --- | --- |
 | `PORT` | API port (default `5000`) |
-| `MONGODB_UR?` | MongoDB connection string |
+| `MONGODB_URL` | MongoDB connection string |
 | `JWT_ACCESS_SECRET` | Random secret for access tokens |
 | `JWT_REFRESH_SECRET` | A **different** random secret for refresh tokens |
 | `CLIENT_ORIGINS` | Allowed browser origins for CORS, comma-separated |
