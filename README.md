@@ -55,9 +55,9 @@ splitease/
 │   └── vercel.json          # SPA fallback rewrite
 ├── server/
 │   ├── src/
-│   │   ├── server.js        # Express app, routes, balance calculation
-│   │   └── models.js        # User, Group, Expense, Settlement schemas
-│   └── .env.example
+│       ├── server.js        # Express app, routes, balance calculation
+│       └── models.js        # User, Group, Expense, Settlement schemas
+│   
 ├── render.yaml              # Render Blueprint for the API
 └── package.json             # Root scripts (runs client and server together)
 ```
