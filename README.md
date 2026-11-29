@@ -83,7 +83,7 @@ npm --prefix client install
 ### 2. Configure the server
 
 ```bash
-cp server/.env.example server/.env
+cp server/.env
 ```
 
 Edit `server/.env`:
@@ -91,10 +91,10 @@ Edit `server/.env`:
 | Variable | Description |
 | --- | --- |
 | `PORT` | API port (default `5000`) |
-| `MONGODB_URI` | MongoDB connection string. Falls back to `mongodb://127.0.0.1:27017/splitease` if unset |
+| `MONGODB_UR?` | MongoDB connection string |
 | `JWT_ACCESS_SECRET` | Random secret for access tokens |
 | `JWT_REFRESH_SECRET` | A **different** random secret for refresh tokens |
-| `CLIENT_ORIGINS` | Allowed browser origins for CORS, comma-separated (default `http://localhost:5173`) |
+| `CLIENT_ORIGINS` | Allowed browser origins for CORS, comma-separated |
 
 Both JWT secrets must be at least 32 characters, must differ from each other and must not keep the `replace-with-` placeholder. Otherwise the auth routes return a 503 until you fix them. You can generate secrets with:
 
