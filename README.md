@@ -173,7 +173,7 @@ The role-change endpoint is available through the API, but the current UI does n
 
 The repository includes a root `render.yaml` Blueprint. In Render, create a new Blueprint from the repository and provide:
 
-- `MONGODB_URI`: the production MongoDB connection string.
+- `MONGODB_URL`: the production MongoDB connection string.
 - `CLIENT_ORIGINS`: the exact Vercel site origin, such as `https://splitease.vercel.app` (no path or trailing slash). Separate multiple origins with commas.
 
 The Blueprint sets the API root to `server`, uses `npm install` and `npm start`, generates separate JWT secrets and checks `/api/health`. The API binds to Render's `PORT` on `0.0.0.0`.
