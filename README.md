@@ -30,4 +30,4 @@ The Vercel config includes an SPA fallback for `index.html`. Never put MongoDB c
 
 ## App behavior
 
-New users can create an account, create a household, and add roommates by their registered email. Household creators are admins. The dashboard also opens with demo data before a database account is connected.
+New users register or sign in before entering the dashboard. Create a household, then add roommates by their registered email. Household creators are admins.

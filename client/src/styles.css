@@ -722,3 +722,78 @@ h1 {
   .auth-top-actions { gap: 8px; }
   .auth-panel { padding: 21px 17px 17px; }
 }
+
+/* Keep registration within the viewport with no page scrolling. */
+.auth-screen.register-screen { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.auth-layout { min-height: 0; }
+.auth-layout.is-register { padding-top: 10px; padding-bottom: 10px; }
+.auth-layout.is-register .auth-panel-wrap { width: min(100%, 430px); }
+.nav-item:disabled { cursor: not-allowed; opacity: .48; }
+.nav-item:disabled:hover { background: transparent; color: var(--muted); }
+.household-setup { min-height: 330px; max-width: 650px; margin: clamp(20px, 8vh, 70px) auto; padding: 38px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.setup-mark { width: 45px; height: 45px; margin-bottom: 23px; display: grid; place-items: center; border-radius: 12px; background: var(--accent-subtle); color: var(--accent); }
+.household-setup h2 { margin: 10px 0 7px; color: var(--ink); font: 700 22px Manrope, sans-serif; letter-spacing: -.6px; }
+.household-setup p { max-width: 420px; margin: 0 0 20px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.dashboard-empty, .list-empty { padding: 24px 14px; color: var(--muted); font-size: 10px; text-align: center; }
+.compact-empty { padding: 30px 12px; }
+.category-breakdown { display: grid; gap: 16px; padding: 24px 4px 8px; }
+.category-breakdown-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 11px; color: var(--ink-2); }
+.category-breakdown-name { min-width: 0; display: grid; gap: 7px; font-size: 10px; }
+.category-breakdown-name i { display: block; height: 5px; border-radius: 6px; background: var(--line-soft); overflow: hidden; }
+.category-breakdown-name i span { display: block; min-width: 2px; height: 100%; border-radius: inherit; background: var(--accent); }
+.category-breakdown-row > b { color: var(--ink); font-size: 10px; }
+.expense-columns { grid-template-columns: minmax(150px, 1.4fr) minmax(80px, .7fr) minmax(65px, .55fr) minmax(120px, 1fr) minmax(75px, .55fr); column-gap: 10px; }
+.compact-expenses .expense-columns { grid-template-columns: minmax(145px, 1.4fr) minmax(75px, .7fr) minmax(62px, .55fr) minmax(100px, 1fr) minmax(65px, .55fr); }
+.small-button { min-height: 31px; padding: 7px 10px; font-size: 9px; }
+.page-stack { display: grid; gap: 14px; }
+.balance-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+.member-balance-card { padding: 15px; display: grid; gap: 18px; }
+.member-card-top { display: flex; align-items: center; gap: 9px; }
+.member-card-top > span:last-child { display: grid; gap: 3px; }
+.member-card-top b { color: var(--ink); font-size: 10px; }
+.member-card-top small { color: var(--muted); font-size: 8px; }
+.balance-positive, .balance-negative { font-size: 9px; }
+.balance-positive { color: var(--positive); }
+.balance-negative { color: var(--negative); }
+.balance-positive b, .balance-negative b { margin-left: 4px; font-size: 12px; }
+.balances-full, .settlement-history, .housemates-panel { padding: 17px 19px; }
+.balances-full .owe-list { margin-bottom: 0; }
+.payment-row { min-height: 48px; border-top: 1px solid var(--line-soft); display: grid; grid-template-columns: 1fr 80px 90px; align-items: center; gap: 10px; color: var(--ink-2); font-size: 9px; }
+.payment-row:first-of-type { margin-top: 12px; }
+.payment-row > span { display: flex; gap: 6px; align-items: center; }
+.payment-row small, .payment-row time { color: var(--muted); font-size: 8px; }
+.payment-row strong { text-align: right; color: var(--ink); }
+.housemate-list { margin-top: 12px; }
+.housemate-row { min-height: 62px; display: grid; grid-template-columns: 32px minmax(120px, 1fr) 75px minmax(95px, auto); align-items: center; gap: 10px; border-top: 1px solid var(--line-soft); }
+.housemate-identity { display: grid; gap: 4px; min-width: 0; }
+.housemate-identity > b { color: var(--ink); font-size: 10px; }
+.housemate-identity > small { overflow: hidden; color: var(--muted); font-size: 8px; text-overflow: ellipsis; }
+.you-tag { display: inline-block; margin-left: 6px; color: var(--accent); font-size: 7px; letter-spacing: .4px; }
+.member-chip { background: var(--surface-2); color: var(--muted); }
+.housemate-row > strong { text-align: right; font-size: 9px; }
+@media (max-width: 700px) {
+  .auth-layout.is-register { display: flex; flex-direction: column; justify-content: center; padding: 7px 0; }
+  .auth-layout.is-register .auth-panel-wrap { width: 100%; }
+  .auth-layout.is-register .auth-panel { padding-top: 17px; padding-bottom: 14px; }
+  .household-setup { min-height: 280px; padding: 25px; }
+  .expense-columns, .compact-expenses .expense-columns { grid-template-columns: minmax(105px, 1.3fr) minmax(55px, .65fr) 50px 54px minmax(48px, .55fr); column-gap: 5px; }
+  .expense-columns > span:nth-child(4) { font-size: 0; }
+  .expense-columns > span:nth-child(4)::after { content: 'SPLIT'; font-size: 6px; }
+  .expense-columns .split-count { display: none; }
+  .housemate-row { grid-template-columns: 28px minmax(95px, 1fr) 60px minmax(72px, auto); gap: 6px; }
+  .housemate-row .role-chip { font-size: 6px; padding: 4px; }
+  .balances-full, .settlement-history, .housemates-panel { padding: 13px 11px; }
+}
+@media (max-height: 680px) {
+  .auth-topbar { height: 56px; flex: none; }
+  .auth-layout.is-register { padding: 5px 0; }
+  .auth-layout.is-register .auth-panel { padding: 14px 21px 11px; }
+  .auth-layout.is-register .auth-mobile-mark { margin-bottom: 8px; }
+  .auth-layout.is-register .auth-heading h2 { margin-top: 5px; font-size: 21px; }
+  .auth-layout.is-register .auth-tabs { margin: 11px 0; }
+  .auth-layout.is-register .auth-form { gap: 9px; }
+  .auth-layout.is-register .auth-input-wrap { height: 36px; }
+  .auth-layout.is-register .auth-secure { padding: 8px 0; }
+  .auth-layout.is-register .auth-switch-line { margin-top: 6px; }
+  .auth-layout.is-register .auth-mobile-footer { padding: 4px 0; }
+}
