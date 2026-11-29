@@ -797,3 +797,60 @@ h1 {
   .auth-layout.is-register .auth-switch-line { margin-top: 6px; }
   .auth-layout.is-register .auth-mobile-footer { padding: 4px 0; }
 }
+
+/* On phones, keep the primary navigation within easy thumb reach. */
+@media (max-width: 700px) {
+  .sidebar {
+    position: fixed;
+    inset: auto auto calc(10px + env(safe-area-inset-bottom)) 50%;
+    transform: translateX(-50%);
+    width: min(430px, calc(100% - 24px));
+    height: 66px;
+    padding: 5px;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .2);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    z-index: 3;
+  }
+  .sidebar > .brand,
+  .sidebar > .house-select,
+  .sidebar > .nav-label,
+  .sidebar > .sidebar-bottom { display: none; }
+  .sidebar nav {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    gap: 2px;
+  }
+  .sidebar .nav-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 2px;
+    border-radius: 14px;
+    font-size: 10px;
+    line-height: 1.1;
+  }
+  .sidebar .nav-item > span:first-of-type {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sidebar .nav-item .nav-count { display: none; }
+  .main-area { margin-left: 0; }
+  .content { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
