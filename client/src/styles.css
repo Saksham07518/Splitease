@@ -764,13 +764,15 @@ h1 {
 .payment-row small, .payment-row time { color: var(--muted); font-size: calc(8px + 0.5px); }
 .payment-row strong { text-align: right; color: var(--ink); }
 .housemate-list { margin-top: 12px; }
-.housemate-row { min-height: 62px; display: grid; grid-template-columns: 32px minmax(120px, 1fr) 75px minmax(95px, auto); align-items: center; gap: 10px; border-top: 1px solid var(--line-soft); }
+.housemate-row { min-height: 62px; display: grid; grid-template-columns: 32px minmax(120px, 1fr) 75px minmax(95px, auto) 32px; align-items: center; gap: 10px; border-top: 1px solid var(--line-soft); }
 .housemate-identity { display: grid; gap: 4px; min-width: 0; }
 .housemate-identity > b { color: var(--ink); font-size: calc(10px + 0.5px); }
 .housemate-identity > small { overflow: hidden; color: var(--muted); font-size: calc(8px + 0.5px); text-overflow: ellipsis; }
 .you-tag { display: inline-block; margin-left: 6px; color: var(--accent); font-size: calc(7px + 0.5px); letter-spacing: .4px; }
 .member-chip { background: var(--surface-2); color: var(--muted); }
 .housemate-row > strong { text-align: right; font-size: calc(9px + 0.5px); }
+.remove-housemate { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); }
+.remove-housemate:hover { border-color: rgba(192,80,58,.2); background: rgba(192,80,58,.08); color: var(--negative); }
 @media (max-width: 700px) {
   .auth-layout.is-register { display: flex; flex-direction: column; justify-content: center; padding: 7px 0; }
   .auth-layout.is-register .auth-panel-wrap { width: 100%; }
@@ -780,7 +782,7 @@ h1 {
   .expense-columns > span:nth-child(4) { font-size: 0; }
   .expense-columns > span:nth-child(4)::after { content: 'SPLIT'; font-size: calc(6px + 0.5px); }
   .expense-columns .split-count { display: none; }
-  .housemate-row { grid-template-columns: 28px minmax(95px, 1fr) 60px minmax(72px, auto); gap: 6px; }
+  .housemate-row { grid-template-columns: 28px minmax(95px, 1fr) 60px minmax(65px, auto) 28px; gap: 6px; }
   .housemate-row .role-chip { font-size: calc(6px + 0.5px); padding: 4px; }
   .balances-full, .settlement-history, .housemates-panel { padding: 13px 11px; }
 }

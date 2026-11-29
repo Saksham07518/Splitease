@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowDownLeft, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, CreditCard, Home, LogOut, Plus, ShieldCheck, ShoppingBasket, Users, Wallet, X, Check, Utensils, CarFront, Zap, MoreHorizontal, Search, CalendarDays, Moon, Sun, Eye, EyeOff, Mail, LockKeyhole, CheckCircle2 } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, CreditCard, Home, LogOut, Plus, ShieldCheck, ShoppingBasket, Users, Wallet, X, Check, Utensils, CarFront, Zap, MoreHorizontal, Search, CalendarDays, Moon, Sun, Eye, EyeOff, Mail, LockKeyhole, CheckCircle2, UserMinus } from 'lucide-react'
 import { apiRequest, personFromMember } from './api.js'
 
 const categoryIcons = { Groceries: ShoppingBasket, Dining: Utensils, Utilities: Zap, Transport: CarFront, Other: MoreHorizontal }
@@ -58,6 +58,14 @@ function App() {
       const result = await apiRequest(`/api/groups/${groupId}/members`, { method: 'POST', body: JSON.stringify({ email: person.email }) })
       setPeople(result.group.members.map(personFromMember))
       setModal(''); notify(`${person.name} added to the house.`)
+    } catch (error) { notify(error.message) }
+  }
+  const removePerson = async person => {
+    if (!groupId || !window.confirm(`Remove ${person.name} from this household? Their past expenses and payments will remain. Any outstanding balance must be settled first.`)) return
+    try {
+      const result = await apiRequest(`/api/groups/${groupId}/members/${person.id}`, { method: 'DELETE' })
+      setPeople(result.group.members.map(personFromMember))
+      notify(`${person.name} was removed from the household.`)
     } catch (error) { notify(error.message) }
   }
   const settle = async (from, to, amount) => {
@@ -142,7 +150,7 @@ function App() {
             <ExpenseTable title="Recent expenses" expenses={filteredExpenses.slice(0, 5)} people={people} query={query} setQuery={setQuery} onViewAll={() => setActiveNav('Expenses')} />
           </> : activeNav === 'Expenses' ? <ExpenseTable title="Expenses" expenses={filteredExpenses} people={people} query={query} setQuery={setQuery} />
             : activeNav === 'Balances' ? <BalancesPage people={people} balances={balances} debts={makeDebts(balances, people)} settlements={settlements} onSettle={() => setModal('settle')} />
-              : <HousematesPage people={people} balances={balances} currentUserId={currentUserId} onAdd={() => setModal('person')} />}
+              : <HousematesPage people={people} balances={balances} currentUserId={currentUserId} onAdd={() => setModal('person')} onRemove={removePerson} />}
         <footer className="footer"><span>SplitEase <span className="footer-dot">·</span> Keep shared living simple.</span></footer>
       </div>
     </main>
@@ -232,10 +240,10 @@ function BalancesPage({ people, balances, debts, settlements, onSettle }) {
   </div>
 }
 
-function HousematesPage({ people, balances, currentUserId, onAdd }) {
+function HousematesPage({ people, balances, currentUserId, onAdd, onRemove }) {
   const canAdd = people.find(person => person.id === currentUserId)?.role === 'admin'
   return <section className="panel housemates-panel"><div className="panel-heading"><div><div className="panel-title">Housemates <span className="count-pill">{people.length}</span></div><div className="panel-sub">People sharing this household</div></div>{canAdd && <button className="button primary small-button" onClick={onAdd}><Plus size={15} /> Add housemate</button>}</div>
-    <div className="housemate-list">{people.map(person => { const balance = balances[person.id] || 0; return <div className="housemate-row" key={person.id}><span className={`avatar ${person.color}`}>{person.initials}</span><span className="housemate-identity"><b>{person.name}{person.id === currentUserId && <small className="you-tag">YOU</small>}</b><small>{person.email}</small></span><span className={`role-chip ${person.role === 'admin' ? '' : 'member-chip'}`}>{person.role}</span><strong className={balance >= 0 ? 'balance-positive' : 'balance-negative'}>{balance >= 0 ? '+' : '−'}{currency(Math.abs(balance))}</strong></div> })}</div>
+    <div className="housemate-list">{people.map(person => { const balance = balances[person.id] || 0; return <div className="housemate-row" key={person.id}><span className={`avatar ${person.color}`}>{person.initials}</span><span className="housemate-identity"><b>{person.name}{person.id === currentUserId && <small className="you-tag">YOU</small>}</b><small>{person.email}</small></span><span className={`role-chip ${person.role === 'admin' ? '' : 'member-chip'}`}>{person.role}</span><strong className={balance >= 0 ? 'balance-positive' : 'balance-negative'}>{balance >= 0 ? '+' : '−'}{currency(Math.abs(balance))}</strong>{canAdd && person.id !== currentUserId && <button className="remove-housemate" onClick={() => onRemove(person)} aria-label={`Remove ${person.name}`} title={`Remove ${person.name}`}><UserMinus size={16} /></button>}</div> })}</div>
   </section>
 }
 

@@ -96,6 +96,33 @@ app.patch('/api/groups/:groupId/members/:userId/role', auth, getGroup, requireAd
   if (!member) return res.status(404).json({ message: 'Housemate not found.' })
   member.role = req.body.role; await req.group.save(); res.json({ group: req.group })
 }))
+app.delete('/api/groups/:groupId/members/:userId', auth, getGroup, requireAdmin, asyncRoute(async (req, res) => {
+  const memberId = req.params.userId
+  const member = req.group.members.find(m => String(m.user._id) === memberId)
+  if (!member) return res.status(404).json({ message: 'Housemate not found.' })
+  if (memberId === req.userId) return res.status(400).json({ message: 'You cannot remove yourself. Ask another admin to remove you.' })
+  if (member.role === 'admin' && req.group.members.filter(m => m.role === 'admin').length === 1) return res.status(400).json({ message: 'Promote another housemate to admin before removing this admin.' })
+
+  const [expenses, settlements] = await Promise.all([
+    Expense.find({ group: req.group._id }),
+    Settlement.find({ group: req.group._id }),
+  ])
+  let balance = 0
+  for (const expense of expenses) {
+    if (String(expense.paidBy) === memberId) balance += expense.amount
+    if (expense.splitBetween.some(id => String(id) === memberId)) balance -= expense.amount / expense.splitBetween.length
+  }
+  for (const payment of settlements) {
+    if (String(payment.from) === memberId) balance += payment.amount
+    if (String(payment.to) === memberId) balance -= payment.amount
+  }
+  if (Math.abs(balance) > 0.01) return res.status(409).json({ message: 'Settle this housemate’s outstanding balance before removing them.' })
+
+  req.group.members = req.group.members.filter(m => String(m.user._id) !== memberId)
+  await req.group.save()
+  await req.group.populate('members.user', 'name email')
+  res.json({ group: req.group })
+}))
 
 app.get('/api/groups/:groupId/expenses', auth, getGroup, asyncRoute(async (req, res) => {
   const expenses = await Expense.find({ group: req.group._id }).sort({ date: -1 }).populate('paidBy', 'name email').populate('splitBetween', 'name email')
@@ -125,10 +152,13 @@ app.get('/api/groups/:groupId/balances', auth, getGroup, asyncRoute(async (req, 
   const balances = Object.fromEntries(req.group.members.map(m => [String(m.user._id), { user: m.user, balance: 0 }]))
   for (const expense of expenses) {
     const share = expense.amount / expense.splitBetween.length
-    for (const id of expense.splitBetween) balances[String(id)].balance -= share
-    balances[String(expense.paidBy)].balance += expense.amount
+    for (const id of expense.splitBetween) if (balances[String(id)]) balances[String(id)].balance -= share
+    if (balances[String(expense.paidBy)]) balances[String(expense.paidBy)].balance += expense.amount
   }
-  for (const payment of settlements) { balances[String(payment.from)].balance += payment.amount; balances[String(payment.to)].balance -= payment.amount }
+  for (const payment of settlements) {
+    if (balances[String(payment.from)]) balances[String(payment.from)].balance += payment.amount
+    if (balances[String(payment.to)]) balances[String(payment.to)].balance -= payment.amount
+  }
   const creditors = Object.values(balances).filter(x => x.balance > .005).sort((a, b) => b.balance - a.balance)
   const debtors = Object.values(balances).filter(x => x.balance < -.005).map(x => ({ ...x, balance: -x.balance })).sort((a, b) => b.balance - a.balance)
   const debts = []; let i = 0, j = 0
